@@ -6,6 +6,7 @@ import ScenarioSelector from '@/components/ScenarioSelector';
 import ScenarioContextDisplay from '@/components/ScenarioContext';
 import { ScenarioContext } from '@/lib/scenarios';
 import { useScenario } from '@/contexts/ScenarioContext';
+import { useProtectContent } from '@/hooks/useProtectContent';
 import AdaptiveRoutine from '@/components/AdaptiveRoutine';
 import AdaptiveLosses from '@/components/AdaptiveLosses';
 import AdaptiveKPIs from '@/components/AdaptiveKPIs';
@@ -32,6 +33,7 @@ export default function Home() {
   const [sidebarOpen, setSidebarOpen] = useState(false);
   const [expandedSection, setExpandedSection] = useState<string | null>(null);
   const { selectedScenario, setSelectedScenario } = useScenario();
+  useProtectContent();
 
   const scrollToSection = (id: string) => {
     const element = document.getElementById(id);
@@ -367,8 +369,8 @@ export default function Home() {
             {/* Seção Conclusão */}
             <section id="conclusao" className="mb-16">
               <div className="bg-gradient-to-r from-slate-900 to-slate-800 dark:from-slate-800 dark:to-slate-900 text-white rounded-2xl p-8 shadow-lg">
-                <h2 className="text-3xl font-bold mb-6">De Bombeiro a Arquiteto do Sistema</h2>
-                <p className="text-slate-100 mb-6">Este plano foi desenhado para transformar sua rotina e sua operação logística em um sistema previsível, eficiente e autônomo. A mudança não acontece da noite para o dia, mas acontece com consistência.</p>
+                <h2 className="text-3xl font-bold mb-6">De Luis Carvalho para Os Amigos!</h2>
+                <p className="text-slate-100 mb-6">Este plano foi desenhado para transformar sua rotina e sua operação logística em um sistema previsível, eficiente e autônomo. A mudança não acontece da noite para o dia, mas acontece com consistência.<br/><br/>E não se esqueça: o caminho nem sempre será fácil, mas, se você seguir com vontade, ética e respeito, a vitória virá mais cedo ou mais tarde.</p>
                 
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8">
                   <div>
@@ -415,8 +417,8 @@ export default function Home() {
 
             {/* Footer */}
             <footer className="mt-16 pt-8 border-t border-slate-200 dark:border-slate-700 text-center text-slate-600 dark:text-slate-400 text-sm">
-              <p>Documento elaborado por <span className="font-semibold">Manus AI</span></p>
-              <p className="mt-2">18 de dezembro de 2025</p>
+              <p>Documento elaborado por <span className="font-semibold">Luis Carvalho - FSL Solution</span></p>
+              <p className="mt-2">2025 - Todos os Direitos Reservados</p>
             </footer>
           </div>
         </main>
