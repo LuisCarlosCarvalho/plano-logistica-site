@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { Menu, X, ChevronDown } from 'lucide-react';
 import { Button } from '@/components/ui/button';
+import TemplatesGenerator from '@/components/TemplatesGenerator';
 
 const sections = [
   { id: 'inicio', label: 'Início', icon: '🎯' },
@@ -385,21 +386,8 @@ export default function Home() {
             {/* Seção Templates */}
             <section id="templates" className="mb-16">
               <h2 className="text-3xl font-bold mb-6 text-slate-900 dark:text-white">Templates Prontos para Uso</h2>
-              <p className="text-slate-600 dark:text-slate-300 mb-6">Copie e cole para começar a padronização imediatamente.</p>
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                {[
-                  { title: 'Checklist de Abertura/Fechamento', desc: 'Via Google Forms com validações', icon: '✓' },
-                  { title: 'Passagem de Turno (Handover)', desc: 'Quadro branco ou caderno dedicado', icon: '→' },
-                  { title: 'SOP de Processo Crítico', desc: 'Estrutura padrão - Separação de Pedidos', icon: '📋' },
-                  { title: 'Checklist de Delegação', desc: 'Com prazos, KPIs e evidências', icon: '👥' },
-                ].map((item, i) => (
-                  <div key={i} className="bg-white dark:bg-slate-800 rounded-lg p-6 border border-slate-200 dark:border-slate-700 hover:border-blue-500 dark:hover:border-blue-400 transition">
-                    <div className="text-3xl mb-3">{item.icon}</div>
-                    <h4 className="font-bold text-slate-900 dark:text-white mb-2">{item.title}</h4>
-                    <p className="text-slate-600 dark:text-slate-300 text-sm">{item.desc}</p>
-                  </div>
-                ))}
-              </div>
+              <p className="text-slate-600 dark:text-slate-300 mb-6">Crie, customize e exporte seus templates em PDF ou Excel. Todos os templates são funcionais e prontos para usar.</p>
+              <TemplatesGenerator />
             </section>
 
             {/* Seção Primeiros 7 Dias */}
