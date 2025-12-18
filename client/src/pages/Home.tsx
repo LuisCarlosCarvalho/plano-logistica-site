@@ -5,6 +5,12 @@ import TemplatesGenerator from '@/components/TemplatesGenerator';
 import ScenarioSelector from '@/components/ScenarioSelector';
 import ScenarioContextDisplay from '@/components/ScenarioContext';
 import { ScenarioContext } from '@/lib/scenarios';
+import { useScenario } from '@/contexts/ScenarioContext';
+import AdaptiveRoutine from '@/components/AdaptiveRoutine';
+import AdaptiveLosses from '@/components/AdaptiveLosses';
+import AdaptiveKPIs from '@/components/AdaptiveKPIs';
+import AdaptiveDelegation from '@/components/AdaptiveDelegation';
+import AdaptiveTechnology from '@/components/AdaptiveTechnology';
 
 const sections = [
   { id: 'inicio', label: 'Início', icon: '🎯' },
@@ -25,7 +31,7 @@ const sections = [
 export default function Home() {
   const [sidebarOpen, setSidebarOpen] = useState(false);
   const [expandedSection, setExpandedSection] = useState<string | null>(null);
-  const [selectedScenario, setSelectedScenario] = useState<ScenarioContext | undefined>(undefined);
+  const { selectedScenario, setSelectedScenario } = useScenario();
 
   const scrollToSection = (id: string) => {
     const element = document.getElementById(id);
@@ -147,38 +153,15 @@ export default function Home() {
             <section id="rotina" className="mb-16">
               <h2 className="text-3xl font-bold mb-6 text-slate-900 dark:text-white">Rotina Ideal do Líder de Logística</h2>
               <p className="text-slate-600 dark:text-slate-300 mb-6">Seu objetivo é sair do modo "bombeiro" e se tornar um gestor estratégico. Esta rotina é a base para isso.</p>
-              <div className="space-y-4">
-                {[
-                  { time: 'Diário (Manhã)', focus: 'Planejamento e Alinhamento', activities: ['Daily com líderes (10 min)', 'Análise de Indicadores (30 min)', 'Gemba Walk (15 min)'] },
-                  { time: 'Diário (Tarde)', focus: 'Acompanhamento e Melhoria', activities: ['Resolver 1 problema (30 min)', 'Delegação/Desenvolvimento (45 min)', 'Planejamento do dia seguinte (15 min)'] },
-                  { time: 'Semanal', focus: 'Performance e Tática', activities: ['Reunião de Performance (45 min)', 'Auditoria de Processo (60 min)', 'Feedback Estruturado (30 min)'] },
-                  { time: 'Mensal', focus: 'Estratégia e Resultados', activities: ['Fechamento Mensal (60 min)', 'Revisão do Plano 30-60-90 (90 min)'] },
-                ].map((item, idx) => (
-                  <div key={idx} className="bg-white dark:bg-slate-800 rounded-lg p-6 border border-slate-200 dark:border-slate-700 hover:shadow-md transition">
-                    <div className="flex items-start justify-between mb-3">
-                      <div>
-                        <h4 className="font-bold text-slate-900 dark:text-white text-lg">{item.time}</h4>
-                        <p className="text-blue-600 dark:text-blue-400 font-medium text-sm">{item.focus}</p>
-                      </div>
-                    </div>
-                    <ul className="space-y-2">
-                      {item.activities.map((activity, i) => (
-                        <li key={i} className="text-slate-600 dark:text-slate-300 text-sm flex items-center gap-2">
-                          <span className="w-2 h-2 bg-blue-500 rounded-full"></span>
-                          {activity}
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
-                ))}
-              </div>
+              <AdaptiveRoutine />
             </section>
 
             {/* Seção Desperdícios */}
-            <section id="desperdicio" className="mb-16">
+            <section id="desperdício" className="mb-16">
               <h2 className="text-3xl font-bold mb-6 text-slate-900 dark:text-white">Os 10 Maiores Desperdícios/Gargalos</h2>
               <p className="text-slate-600 dark:text-slate-300 mb-6">Estes são os "ralos" por onde a eficiência da sua operação está escoando.</p>
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <AdaptiveLosses />
+              <div className="hidden grid grid-cols-1 md:grid-cols-2 gap-4">
                 {[
                   { num: 1, title: 'Excesso de Movimentação', signal: 'Operadores andando longas distâncias' },
                   { num: 2, title: 'Espera', signal: 'Pessoal parado aguardando recursos' },
@@ -244,42 +227,8 @@ export default function Home() {
             {/* Seção Delegação */}
             <section id="delegacao" className="mb-16">
               <h2 className="text-3xl font-bold mb-6 text-slate-900 dark:text-white">Matriz de Delegação</h2>
-              <p className="text-slate-600 dark:text-slate-300 mb-6">Construindo autonomia com controle. Comece com o mais simples e seguro.</p>
-              <div className="bg-white dark:bg-slate-800 rounded-lg p-6 border border-slate-200 dark:border-slate-700 mb-6">
-                <h4 className="font-bold text-slate-900 dark:text-white mb-4">O que delegar primeiro (Alto Impacto / Baixa Complexidade):</h4>
-                <ul className="space-y-3">
-                  {[
-                    'Contagem Cíclica Diária - Tarefa repetitiva, fácil de padronizar e auditar',
-                    'Checklist de 5S da área - Responsabiliza o time pela organização',
-                    'Preenchimento do Diário de Bordo - Registro de ocorrências e volumes',
-                  ].map((item, i) => (
-                    <li key={i} className="flex items-start gap-3 p-3 bg-slate-50 dark:bg-slate-700 rounded-lg">
-                      <span className="text-blue-600 dark:text-blue-400 font-bold mt-0.5">✓</span>
-                      <span className="text-slate-700 dark:text-slate-200">{item}</span>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-              <div className="bg-blue-50 dark:bg-blue-900 dark:bg-opacity-20 rounded-lg p-6 border border-blue-200 dark:border-blue-700">
-                <h4 className="font-bold text-slate-900 dark:text-white mb-4">Critérios de "Delegação Segura":</h4>
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
-                  {[
-                    { icon: '📋', label: 'Padrão Claro (SOP)', desc: 'Tarefa documentada com passo a passo' },
-                    { icon: '🎓', label: 'Treinamento', desc: 'Pessoa treinada e supervisionada' },
-                    { icon: '✅', label: 'Evidência', desc: 'Como você saberá que foi feito?' },
-                    { icon: '📊', label: 'KPI', desc: 'Indicador que mede o sucesso' },
-                    { icon: '🔍', label: 'Auditoria', desc: 'Como checar em 5 minutos?' },
-                  ].map((item, i) => (
-                    <div key={i} className="flex items-start gap-3 p-3 bg-white dark:bg-slate-800 rounded-lg">
-                      <span className="text-2xl">{item.icon}</span>
-                      <div>
-                        <h5 className="font-semibold text-slate-900 dark:text-white text-sm">{item.label}</h5>
-                        <p className="text-slate-600 dark:text-slate-300 text-xs mt-1">{item.desc}</p>
-                      </div>
-                    </div>
-                  ))}
-                </div>
-              </div>
+              <p className="text-slate-600 dark:text-slate-300 mb-6">Construindo autonomia com controle. Começe com o mais simples e seguro.</p>
+              <AdaptiveDelegation />
             </section>
 
             {/* Seção Liderança */}
@@ -331,33 +280,16 @@ export default function Home() {
             {/* Seção KPIs */}
             <section id="kpis" className="mb-16">
               <h2 className="text-3xl font-bold mb-6 text-slate-900 dark:text-white">KPIs Essenciais</h2>
-              <p className="text-slate-600 dark:text-slate-300 mb-6">O que não se mede, não se gerencia. Comece com poucos e bons indicadores.</p>
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                {[
-                  { num: 1, name: 'Acuracidade de Inventário', meta: '> 99,5%', freq: 'Diária' },
-                  { num: 2, name: 'Erros de Separação', meta: '< 0,5%', freq: 'Diária' },
-                  { num: 3, name: 'On-Time Dispatch', meta: '> 98%', freq: 'Diária' },
-                  { num: 4, name: 'Produtividade', meta: '+10% em 90d', freq: 'Diária' },
-                  { num: 5, name: 'Custo por Pedido', meta: '-5% em 90d', freq: 'Mensal' },
-                  { num: 6, name: 'OTIF (Externo)', meta: '> 95%', freq: 'Semanal' },
-                ].map((kpi) => (
-                  <div key={kpi.num} className="bg-white dark:bg-slate-800 rounded-lg p-5 border border-slate-200 dark:border-slate-700 hover:shadow-md transition">
-                    <div className="flex items-start justify-between mb-3">
-                      <div className="w-10 h-10 rounded-full bg-gradient-to-br from-blue-500 to-blue-600 text-white flex items-center justify-center font-bold">{kpi.num}</div>
-                      <span className="text-xs bg-green-100 dark:bg-green-900 text-green-700 dark:text-green-300 px-2 py-1 rounded">{kpi.freq}</span>
-                    </div>
-                    <h4 className="font-semibold text-slate-900 dark:text-white mb-2">{kpi.name}</h4>
-                    <p className="text-2xl font-bold text-blue-600 dark:text-blue-400">{kpi.meta}</p>
-                  </div>
-                ))}
-              </div>
+              <p className="text-slate-600 dark:text-slate-300 mb-6">O que não se mede, não se gerencia. Começe com poucos e bons indicadores.</p>
+              <AdaptiveKPIs />
             </section>
 
             {/* Seção Tecnologia */}
             <section id="tecnologia" className="mb-16">
               <h2 className="text-3xl font-bold mb-6 text-slate-900 dark:text-white">Roadmap de Tecnologia</h2>
               <p className="text-slate-600 dark:text-slate-300 mb-6">Evolução gradual, resolvendo problemas reais em cada etapa.</p>
-              <div className="space-y-4">
+              <AdaptiveTechnology />
+              <div className="hidden space-y-4">
                 {[
                   { nivel: 'Nível 1 (0-6 meses)', foco: 'Padronização e Visibilidade Básica', techs: ['Google Forms / Microsoft Forms', 'Etiquetas com Código de Barras/QR', 'Google Sheets/Excel'], custo: 'Baixo', tempo: '1-2 semanas' },
                   { nivel: 'Nível 2 (6-18 meses)', foco: 'Controle e Eficiência de Processos', techs: ['WMS (Warehouse Management System)', 'Coletores de Dados (RF)', 'Integração WMS <> ERP'], custo: 'Médio/Alto', tempo: '3-6 meses' },

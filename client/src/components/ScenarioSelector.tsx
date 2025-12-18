@@ -4,8 +4,8 @@ import { Button } from '@/components/ui/button';
 import { scenarios, getAllCategories, getScenariosByCategory, ScenarioContext } from '@/lib/scenarios';
 
 interface ScenarioSelectorProps {
-  onSelect: (scenario: ScenarioContext) => void;
-  selectedScenario?: ScenarioContext;
+  onSelect: (scenario: ScenarioContext | null) => void;
+  selectedScenario?: ScenarioContext | null;
 }
 
 export default function ScenarioSelector({ onSelect, selectedScenario }: ScenarioSelectorProps) {
