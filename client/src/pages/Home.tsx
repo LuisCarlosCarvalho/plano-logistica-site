@@ -2,6 +2,9 @@ import { useState } from 'react';
 import { Menu, X, ChevronDown } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import TemplatesGenerator from '@/components/TemplatesGenerator';
+import ScenarioSelector from '@/components/ScenarioSelector';
+import ScenarioContextDisplay from '@/components/ScenarioContext';
+import { ScenarioContext } from '@/lib/scenarios';
 
 const sections = [
   { id: 'inicio', label: 'Início', icon: '🎯' },
@@ -22,6 +25,7 @@ const sections = [
 export default function Home() {
   const [sidebarOpen, setSidebarOpen] = useState(false);
   const [expandedSection, setExpandedSection] = useState<string | null>(null);
+  const [selectedScenario, setSelectedScenario] = useState<ScenarioContext | undefined>(undefined);
 
   const scrollToSection = (id: string) => {
     const element = document.getElementById(id);
@@ -100,8 +104,13 @@ export default function Home() {
 
             {/* Seção Cenário Base */}
             <section id="cenario" className="mb-16">
-              <h2 className="text-3xl font-bold mb-6 text-slate-900 dark:text-white">Cenário Base (Contexto Assumido)</h2>
-              <div className="bg-white dark:bg-slate-800 rounded-xl shadow-md p-8 border border-slate-200 dark:border-slate-700">
+              <h2 className="text-3xl font-bold mb-6 text-slate-900 dark:text-white">Cenário Base (Contexto Adaptado)</h2>
+              <p className="text-slate-600 dark:text-slate-300 mb-6">Selecione o cenário que melhor se adequa à sua operação logística. O plano será automaticamente adaptado com processos, KPIs e rotina ideal específicos para seu ambiente.</p>
+              <div className="space-y-6">
+                <ScenarioSelector onSelect={setSelectedScenario} selectedScenario={selectedScenario} />
+                {selectedScenario && <ScenarioContextDisplay scenario={selectedScenario} />}
+                {!selectedScenario && (
+                <div className="bg-white dark:bg-slate-800 rounded-xl shadow-md p-8 border border-slate-200 dark:border-slate-700">
                 <p className="text-slate-600 dark:text-slate-300 mb-6">Para entregar um plano prático e acionável, assumi o seguinte cenário para sua operação:</p>
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                   <div className="p-4 bg-slate-50 dark:bg-slate-700 rounded-lg border-l-4 border-blue-500">
@@ -129,6 +138,8 @@ export default function Home() {
                     <p className="text-slate-600 dark:text-slate-300 text-sm">Erros &lt;0,5%, OTD &gt;98%, Acuracidade &gt;99%</p>
                   </div>
                 </div>
+                </div>
+                )}
               </div>
             </section>
 
